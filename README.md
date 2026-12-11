@@ -60,6 +60,29 @@ Run the project:
 npm run dev
 ```
 
+* Database integration:
+
+SQL script to create a database on PgAdmin4:
+´´´
+CREATE DATABASE apitest WITH ENCODING 'UTF8';
+´´´
+
+Install the dependency TypeORM, that connect Node.Js (typeScript) with database.
+```
+npm install typeorm
+```
+
+Library used on TypeScript to add meta-data at classes.
+```
+npm install reflect-metadata
+```
+
+Install the database driver PostgreSQL.
+```
+npm install pg
+```
+
+
 
 ## How to Install and Push the files with GitHub
 
