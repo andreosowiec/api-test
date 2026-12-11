@@ -8,6 +8,18 @@ const port = 3000;
 // Import the login router from the controllers directory
 import login from './controllers/login';
 
+// Import the AppDataSource from the data-source file
+import { AppDataSource } from './data-source';
+
+// Initialize the database connection
+AppDataSource.initialize()
+    .then(() => {
+        console.log('Data Source has been initialized!');
+    })
+    .catch((err) => {
+        console.error('Error during Data Source initialization:', err);
+    });
+
 // Use the login router for the root path
 app.use('/', login);
 
