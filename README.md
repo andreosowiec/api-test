@@ -82,6 +82,20 @@ Install the database driver PostgreSQL.
 npm install pg
 ```
 
+* Environment variables:
+
+Install the dependecy dotenv, that manipulates the enviromnent variables:
+```
+npm install dotenv --save
+```
+
+Install types of TypeScript:
+```
+npm install --save-dev @types/dotenv
+```
+
+Create file .env on the project source, based on .env.example.
+
 
 
 ## How to Install and Push the files with GitHub
