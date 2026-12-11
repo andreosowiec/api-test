@@ -1,9 +1,15 @@
 // Import the express module and its types
 import express from 'express';
 
+// Import the dotenv module to load environment variables
+import dotenv from 'dotenv';
+
+// Load environment variables from the .env file
+dotenv.config(); 
+
 // Create an instance of the Express application
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000; // Use the PORT from environment variables or default to 3000
 
 // Import the login router from the controllers directory
 import login from './controllers/login';
