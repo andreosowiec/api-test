@@ -1,6 +1,12 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 
+// Import the dotenv module to load environment variables
+import dotenv from 'dotenv';
+
+// Load environment variables from the .env file
+dotenv.config(); 
+
 const dialect = process.env.DB_DIALECT ?? "postgres";
 
 export const AppDataSource = new DataSource({
@@ -14,5 +20,5 @@ export const AppDataSource = new DataSource({
     logging: true,
     entities: [],
     subscribers: [],
-    migrations: [],
+    migrations: [__dirname + "/migration/*.js"],
 });
