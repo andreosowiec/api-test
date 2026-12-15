@@ -97,9 +97,15 @@ npm install --save-dev @types/dotenv
 Create file ```.env``` on the project source, based on ```.env.example.```
 
 * Migrations:
+
 Create a new migration using CLI by specifying the name and location of the migration:
 ```
 npx typeorm migration:create <path/to/migrations>/<migration-name>
+```
+
+Once you have a migration to run on production, you can run them using a CLI command:
+```
+npx typeorm migration:run -- -d path-to-datasource-config
 ```
 
 
