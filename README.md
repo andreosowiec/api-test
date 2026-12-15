@@ -94,8 +94,13 @@ Install types of TypeScript:
 npm install --save-dev @types/dotenv
 ```
 
-Create file .env on the project source, based on .env.example.
+Create file ```.env``` on the project source, based on ```.env.example.```
 
+* Migrations:
+Create a new migration using CLI by specifying the name and location of the migration:
+```
+npx typeorm migration:create <path/to/migrations>/<migration-name>
+```
 
 
 ## How to Install and Push the files with GitHub
