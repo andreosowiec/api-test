@@ -11,9 +11,6 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000; // Use the PORT from environment variables or default to 3000
 
-// Import the login router from the controllers directory
-import login from './controllers/login';
-
 // Import the AppDataSource from the data-source file
 import { AppDataSource } from './data-source';
 
@@ -26,8 +23,13 @@ AppDataSource.initialize()
         console.error('Error during Data Source initialization:', err);
     });
 
+// Import the routers from the controllers directory
+import AuthController from './controllers/AuthController';
+import SituationsController from './controllers/SituationsController';
+
 // Use the login router for the root path
-app.use('/', login);
+app.use('/', AuthController);
+app.use('/', SituationsController);
 
 // Start the server and listen on the specified port
 app.listen(port, () => {

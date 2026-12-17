@@ -16,6 +16,7 @@ export class CreateSituationsTable1797345215782 implements MigrationInterface {
                 {
                     name: "nameSituation",
                     type: "varchar",
+                    isUnique: true
                 },
                 {
                     name: "createdAt",

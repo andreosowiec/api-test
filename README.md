@@ -22,6 +22,11 @@ To run the project:
 npm run dev
 ```
 
+Run the migrations to create database tables:
+```
+npx typeorm migration:run -d dist/data-source.js
+```
+
 
 ## Sequence for creating the project
 

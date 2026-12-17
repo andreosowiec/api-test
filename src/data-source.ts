@@ -1,6 +1,10 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 
+// Import the entity classes
+import { Situation } from "./entity/Situation";
+import { User } from "./entity/User";
+
 // Import the dotenv module to load environment variables
 import dotenv from 'dotenv';
 
@@ -16,9 +20,9 @@ export const AppDataSource = new DataSource({
     username: process.env.DB_USERNAME ?? "postgres",
     password: process.env.DB_PASSWORD ?? "3276",
     database: process.env.DB_NAME ?? "apitest",
-    synchronize: true,
+    synchronize: false, // Is false to avoid conflict with migrations
     logging: true,
-    entities: [],
+    entities: [User, Situation],
     subscribers: [],
     migrations: [__dirname + "/migration/*.js"],
 });
