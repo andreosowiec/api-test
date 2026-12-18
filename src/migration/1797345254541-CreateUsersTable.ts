@@ -51,13 +51,13 @@ export class CreateUsersTable1797345254541 implements MigrationInterface {
                 onDelete: "CASCADE"
             })
         );
-    }
+    };
 
     public async down(queryRunner: QueryRunner): Promise<void> {
         // Drop the foreign key constraint before dropping the table
         const table = await queryRunner.getTable("users");
         const foreignKey = table!.foreignKeys.find(
-            fk => fk.columnNames.indexOf("situationId") !== -1);
+            (fk) => fk.columnNames.indexOf("situationId") !== -1);
         if (foreignKey) {
             await queryRunner.dropForeignKey("users", foreignKey);
         };
