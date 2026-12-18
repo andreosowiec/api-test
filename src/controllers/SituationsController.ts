@@ -9,7 +9,6 @@ const router = express.Router();
 
 // Principal router GET
 router.get('/situations', async (req: Request, res: Response) => {
-
     try {
         const situationRepository = AppDataSource.getRepository(Situation);
 
