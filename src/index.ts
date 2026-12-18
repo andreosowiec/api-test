@@ -26,10 +26,12 @@ AppDataSource.initialize()
 // Import the routers from the controllers directory
 import AuthController from './controllers/AuthController';
 import SituationsController from './controllers/SituationsController';
+import ProductCategoryController from './controllers/ProductCategoryController';
 
-// Use the login router for the root path
+// Use the imported routers in the Express application
 app.use('/', AuthController);
 app.use('/', SituationsController);
+app.use('/', ProductCategoryController);
 
 // Start the server and listen on the specified port
 app.listen(port, () => {
