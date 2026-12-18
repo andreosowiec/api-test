@@ -4,6 +4,9 @@ import { DataSource } from "typeorm";
 // Import the entity classes
 import { Situation } from "./entity/Situation";
 import { User } from "./entity/User";
+import { Product } from "./entity/Products";
+import { ProductCategory } from "./entity/ProductCategory";
+import { ProductSituation } from "./entity/ProductSituations";
 
 // Import the dotenv module to load environment variables
 import dotenv from 'dotenv';
@@ -22,7 +25,7 @@ export const AppDataSource = new DataSource({
     database: process.env.DB_NAME ?? "apitest",
     synchronize: false, // Is false to avoid conflict with migrations
     logging: true,
-    entities: [User, Situation],
+    entities: [User, Situation, Product, ProductCategory, ProductSituation],
     subscribers: [],
     migrations: [__dirname + "/migration/*.js"],
 });
