@@ -7,6 +7,29 @@ import { AppDataSource } from '../data-source';
 // Create an instance of the Express application
 const router = express.Router();
 
+// Router to list the product categories.
+// Address to access API from external app with method GET: http://localhost:3000/product-categories
+router.get('/product-categories', async (req: Request, res: Response) => {
+    
+    try {
+        // Get the repository from the entity ProductCategory.
+        const productCategoryRepository = AppDataSource.getRepository(ProductCategory);
+
+        // Recover all product categoires from database.
+        const productCategory = await productCategoryRepository.find();
+
+        // Return the product categories as a response.
+        res.status(200).json(productCategory)
+        return;
+        
+    } catch(error) {
+        res.status(500).json({ message: 'Internal server error' });
+        return;
+    }
+});
+
+// Router to register the product categories.
+// Address to access API from external app with method POST: http://localhost:3000/product-categories
 router.post('/product-categories', async (req: Request, res: Response) => {
     
     console.log(req.body); // Log the request body for debugging purposes

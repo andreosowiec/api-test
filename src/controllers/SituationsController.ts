@@ -7,7 +7,30 @@ import { AppDataSource } from '../data-source';
 // Create an instance of the Express application
 const router = express.Router();
 
-// Principal router POST
+// Router to list the situations.
+// Address to access API from external app with method GET: http://localhost:3000/situations 
+router.get('/situations', async (req: Request, res: Response) => {
+    try {
+        // Get the repository from the entity Situation.
+        const situationRepository = AppDataSource.getRepository(Situation);
+
+        // Recover all situations from database.
+        const situations = await situationRepository.find();
+
+        // Return the situations as a response.
+        res.status(200).json(situations)
+        return;
+
+    } catch(error) {
+        // Return error if has failed.
+        res.status(500).json({ message: 'Internal server error' });
+        return;
+    }
+});
+
+
+// Router to register the situations.
+// Address to access API from external app with method POST: http://localhost:3000/situations
 router.post('/situations', async (req: Request, res: Response) => {
     
     console.log(req.body); // Log the request body for debugging purposes
@@ -27,7 +50,7 @@ router.post('/situations', async (req: Request, res: Response) => {
             message: 'Situation created successfully', 
             situation: newSituation });
 
-    }catch (error) {
+    } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Internal server error' });
     }

@@ -7,6 +7,29 @@ import { AppDataSource } from '../data-source';
 // Create an instance of the Express application
 const router = express.Router();
 
+// Router to list the product situations.
+// Address to access API from external app with method GET: http://localhost:3000/product-situations
+router.get('/product-situations', async (req: Request, res: Response) => {
+    
+    try {
+        // Get the repository from the entity ProductSituation.
+        const productSituationRepository = AppDataSource.getRepository(ProductSituation);
+
+        // Recover all product situations from database.
+        const productSituation = await productSituationRepository.find();
+
+        // Return the product situations as a response.
+        res.status(200).json(productSituation)
+        return;
+
+    } catch(error) {
+        res.status(500).json({ message: 'Internal server error' });
+        return;
+    }
+});
+
+// Router to register the product situations.
+// Address to access API from external app with method POST: http://localhost:3000/product-situations
 router.post('/product-situations', async (req: Request, res: Response) => {
     
     console.log(req.body); // Log the request body for debugging purposes
