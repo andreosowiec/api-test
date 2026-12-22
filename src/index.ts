@@ -27,11 +27,17 @@ AppDataSource.initialize()
 import AuthController from './controllers/AuthController';
 import SituationsController from './controllers/SituationsController';
 import ProductCategoryController from './controllers/ProductCategoryController';
+import ProductSituationController from './controllers/ProductSituationController';
+
+// Middleware to parse incoming JSON requests
+app.use(express.json());
+
 
 // Use the imported routers in the Express application
 app.use('/', AuthController);
 app.use('/', SituationsController);
 app.use('/', ProductCategoryController);
+app.use('/', ProductSituationController);
 
 // Start the server and listen on the specified port
 app.listen(port, () => {

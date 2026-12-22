@@ -7,8 +7,14 @@ export class Product {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({unique: true})
-  nameProduct!: string;
+  @Column()
+  name!: string;
+
+  @Column()
+  description!: string; 
+
+  @Column({ type: "decimal", precision: 10, scale: 2 })
+  price!: number;
 
   // Establishing a many-to-one relationship with the ProductCategory entity
   @ManyToOne(() => ProductCategory, (productCategory) => productCategory.products)

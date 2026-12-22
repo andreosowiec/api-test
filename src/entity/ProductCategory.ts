@@ -1,21 +1,21 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
 import { Product } from "./Products";
 
-@Entity("productCategory")
+@Entity("product_categories")
 export class ProductCategory {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({unique: true})
-  nameProductCategory!: string;
-
-  // Establishing a one-to-many relationship with the Product entity
-  @OneToMany(() => Product, (products) => products.productCategory)
-    products!: Product[];
+  @Column()
+  name!: string;
 
   @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
   createdAt!: Date;
 
   @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
   updatedAt!: Date;
+
+  // Establishing a one-to-many relationship with the Product entity
+  @OneToMany(() => Product, (products) => products.productCategory)
+    products!: Product[];
 }

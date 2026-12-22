@@ -6,7 +6,7 @@ export class Situation {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({unique: true})
+  @Column()
   nameSituation!: string;
 
   @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
