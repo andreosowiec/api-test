@@ -7,15 +7,19 @@ import { AppDataSource } from '../data-source';
 // Create an instance of the Express application
 const router = express.Router();
 
-// Principal router GET
-router.get('/situations', async (req: Request, res: Response) => {
+// Principal router POST
+router.post('/situations', async (req: Request, res: Response) => {
+    
+    console.log(req.body); // Log the request body for debugging purposes
+
     try {
+        // Extract the data from the request body
+        var data = req.body;
+
         const situationRepository = AppDataSource.getRepository(Situation);
 
         // Create a new situation instance and save it to the database
-        const newSituation = situationRepository.create({
-            nameSituation: 'New Situation',
-        });
+        const newSituation = situationRepository.create(data);
 
         // Save the new situation to the database
         await situationRepository.save(newSituation);
@@ -24,7 +28,7 @@ router.get('/situations', async (req: Request, res: Response) => {
             situation: newSituation });
 
     }catch (error) {
-        console.error('Error fetching situations:', error);
+        console.error(error);
         res.status(500).json({ message: 'Internal server error' });
     }
 });
