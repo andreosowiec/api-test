@@ -28,6 +28,48 @@ router.get('/product-situations', async (req: Request, res: Response) => {
     }
 });
 
+// Router to view details from a register.
+// Address to access API from external app with method GET: http://localhost:3000/product-situations/:id
+router.get('/product-situations/:id', async (req: Request, res: Response) => {
+    
+    try {
+
+        // Get the ID from product-situation from request parameters.
+        const id = Number(req.params.id);
+
+        if (Number.isNaN(id)) {
+            res.status(400).json({
+                message: 'Invalid ID.'
+            })
+            return;
+        }
+
+        // Get the repository from the entity Situation.
+        const productSituationRepository = AppDataSource.getRepository(ProductSituation);
+
+        // Search the situation on database from ID.
+        const productSituation = await productSituationRepository.findOneBy({ id });
+
+        // Verify if the situation was found.
+        if(!productSituation){
+            res.status(404).json({
+                message: 'Situation of the product was NOT found.'
+            })
+            return;
+        }
+
+        // Return the spoted situation.
+        res.status(200).json(productSituation);
+        return;
+
+
+    } catch (error) {
+        // Return error if has failed.
+        res.status(500).json({ message: 'Internal server error' });
+        return;
+    }
+});
+
 // Router to register the product situations.
 // Address to access API from external app with method POST: http://localhost:3000/product-situations
 router.post('/product-situations', async (req: Request, res: Response) => {

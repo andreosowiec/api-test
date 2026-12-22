@@ -28,6 +28,48 @@ router.get('/product-categories', async (req: Request, res: Response) => {
     }
 });
 
+// Router to view details from a register.
+// Address to access API from external app with method GET: http://localhost:3000/product-categories/:id
+router.get('/product-categories/:id', async (req: Request, res: Response) => {
+    
+    try {
+
+        // Get the ID from product-categories from request parameters.
+        const id = Number(req.params.id);
+
+        if (Number.isNaN(id)) {
+            res.status(400).json({
+                message: 'Invalid ID.'
+            })
+            return;
+        }
+
+        // Get the repository from the entity Situation.
+        const productCategoryRepository = AppDataSource.getRepository(ProductCategory);
+
+        // Search the situation on database from ID.
+        const productCategory = await productCategoryRepository.findOneBy({ id });
+
+        // Verify if the situation was found.
+        if(!productCategory){
+            res.status(404).json({
+                message: 'Category of the product was NOT found.'
+            })
+            return;
+        }
+
+        // Return the spoted situation.
+        res.status(200).json(productCategory);
+        return;
+
+
+    } catch (error) {
+        // Return error if has failed.
+        res.status(500).json({ message: 'Internal server error' });
+        return;
+    }
+});
+
 // Router to register the product categories.
 // Address to access API from external app with method POST: http://localhost:3000/product-categories
 router.post('/product-categories', async (req: Request, res: Response) => {
